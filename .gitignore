@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# RealityGap AI backend
+backend/.env
+backend/venv/
+backend/__pycache__/
+backend/**/*.pyc
