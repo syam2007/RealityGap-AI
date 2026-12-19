@@ -1,7 +1,8 @@
+from backend.api.ai_routes import router as ai_router
 from fastapi import FastAPI
-from database.connection import check_database_connection
-from database.models import ProjectModel
-from database.collections import projects
+from backend.database.connection import check_database_connection
+from backend.database.models import ProjectModel
+from backend.database.collections import projects
 from fastapi import HTTPException
 from datetime import datetime
 from bson import ObjectId
@@ -11,7 +12,14 @@ app = FastAPI(
     description="AI-Powered Public Accountability and Promise Verification System",
     version="1.0.0"
 )
+app = FastAPI(
+    title="RealityGap AI",
+    description="AI-Powered Public Accountability and Promise Verification System",
+    version="1.0.0"
+)
 
+# Register AI Engine routes
+app.include_router(ai_router)
 
 # Home API
 @app.get("/")
