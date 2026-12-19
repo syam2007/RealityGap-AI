@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ShieldCheck, Menu, X, ArrowRight } from "lucide-react";
 
 function Navbar() {
