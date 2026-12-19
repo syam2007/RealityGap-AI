@@ -1,17 +1,12 @@
 
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import {
-  ShieldCheck,
-  Menu,
-  X,
-  ArrowUpRight,
-} from "lucide-react";
+import { ShieldCheck, Menu, X, ArrowRight } from "lucide-react";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = [
+  const navLinks = [
     { name: "Home", path: "/" },
     { name: "About", path: "/#about" },
     { name: "Features", path: "/#features" },
@@ -19,95 +14,84 @@ function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-10">
+    <nav className="sticky top-0 z-50 border-b border-blue-400/10 bg-[#07152d]/95 text-white shadow-lg shadow-black/10 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-cyan-500 text-white shadow-lg shadow-blue-500/20">
-            <ShieldCheck size={25} strokeWidth={2.2} />
+          <div className="rounded-xl border border-cyan-400/20 bg-blue-500/15 p-2 text-cyan-300">
+            <ShieldCheck size={30} />
           </div>
-
           <div>
-            <h1 className="text-lg font-extrabold tracking-tight text-slate-900">
-              RealityGap <span className="text-blue-600">AI</span>
+            <h1 className="text-xl font-extrabold tracking-tight">
+              RealityGap <span className="text-cyan-300">AI</span>
             </h1>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.19em] text-slate-500">
-              Public Accountability
+            <p className="text-[9px] font-bold tracking-[0.2em] text-slate-400">
+              PUBLIC ACCOUNTABILITY
             </p>
           </div>
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden items-center gap-2 md:flex">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.name}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                `rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                  isActive
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-blue-700"
-                }`
-              }
+        <div className="hidden items-center gap-8 md:flex">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.path}
+              className="text-sm font-semibold text-slate-300 transition hover:text-cyan-300"
             >
-              {item.name}
-            </NavLink>
+              {link.name}
+            </a>
           ))}
         </div>
 
-        {/* ACTION BUTTONS */}
+        {/* ACTION BUTTON */}
         <div className="hidden items-center gap-4 md:flex">
           <Link
             to="/projects"
-            className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-xl"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold transition hover:bg-blue-500"
           >
-            Get Started
-            <ArrowUpRight
-              size={17}
-              className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
+            Explore Platform
+            <ArrowRight size={16} />
           </Link>
         </div>
 
         {/* MOBILE MENU BUTTON */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="rounded-lg border border-slate-200 p-2 text-slate-700 md:hidden"
-          aria-label="Toggle navigation menu"
+          className="rounded-lg border border-white/10 p-2 text-white md:hidden"
+          aria-label="Toggle navigation"
         >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
-      </nav>
+      </div>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE NAVIGATION */}
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 py-5 md:hidden">
-          <div className="flex flex-col gap-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.name}
-                to={item.path}
+        <div className="border-t border-white/10 bg-[#091a35] px-6 py-5 md:hidden">
+          <div className="flex flex-col gap-5">
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.path}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-4 py-3 font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                className="font-semibold text-slate-300 hover:text-cyan-300"
               >
-                {item.name}
-              </Link>
+                {link.name}
+              </a>
             ))}
 
             <Link
               to="/projects"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-xl bg-blue-700 px-5 py-3 text-center font-bold text-white"
+              className="rounded-xl bg-blue-600 px-5 py-3 text-center font-bold"
             >
-              Get Started
+              Explore Platform
             </Link>
           </div>
         </div>
       )}
-    </header>
+    </nav>
   );
 }
 
